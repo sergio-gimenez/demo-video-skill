@@ -1,8 +1,18 @@
 # demo-video
 
 An agent skill for Claude Code, Codex and OpenCode that records product demo videos of real
-software: a web app driven in a browser, commands typed in a terminal, an optional animated
-architecture intro. It also renders them, in 4K, on your machine.
+software and renders them locally. Choose a mode or let the agent infer it from your request.
+
+| Mode | Example request |
+|---|---|
+| Demo | Record a walkthrough of deploying a service and checking it in the terminal. |
+| Feature | Show how the new duplicate check handles a second import of the same invoice. |
+| Promo | Make a short Chrome Web Store video that fits the extension's motto, in English and Spanish. |
+
+The [Pausa promo](demo-video/example/pausa/README.md) combines real extension captures with
+an illustrated writing scene and original music. The worked example renders both languages
+at 1080p, 60 fps with matching subtitles. The [promo guide](demo-video/references/promo.md)
+shows how to plan the story and adapt the visuals and sound for another product.
 
 ![Deploying an app to an edge zone on the ETSI OpenOP portal](media/deploy.gif)
 
@@ -11,7 +21,7 @@ on the [ETSI OpenOP](https://labs.etsi.org/rep/oop) portal, deploys it to an edg
 with `kubectl` and removes it. The project that made it is in
 [`demo-video/example/openop-edge/`](demo-video/example/openop-edge/).
 
-## How it works
+## How Screen Studio demos work
 
 ```mermaid
 flowchart LR
@@ -87,7 +97,8 @@ recording shot by shot, checking contact sheets, composing, then a draft and a 4
 | browser takes | Python 3.11+, `playwright` (+ `playwright install chromium-headless-shell`, or `DEMO_VIDEO_CHROME`) |
 | terminal clips | `pexpect`, [asciinema](https://asciinema.org) 2.x, [agg](https://github.com/asciinema/agg), JetBrains Mono |
 | intros | Docker (`manimcommunity/manim:v0.19.0`), the Inter font |
-| composition and render | Node 20+, `ffmpeg`; [HyperFrames](https://www.npmjs.com/package/hyperframes) runs through `npx`, pinned |
+| Screen Studio composition and render | Node 20+, `ffmpeg`; [HyperFrames](https://www.npmjs.com/package/hyperframes) runs through `npx`, pinned |
+| Skia promo render | Python 3.11+, skia-python, Pillow, NumPy, FFmpeg. See [Pausa setup](demo-video/example/pausa/README.md) for capture, fonts and audio. |
 
 A 3-minute 4K render takes about 15 minutes and roughly 6 GB of temporary frames. Point
 `--frames-cache-dir` at a disk, not at a RAM-backed `/tmp`.

@@ -1,21 +1,36 @@
 ---
 name: demo-video
 description: >
-  Record a shareable product/demo video of a real web app + terminal, Screen Studio style:
-  Playwright drives the real UI at 4K with a visible pointer and logs telemetry, terminal
-  steps are typed out (asciinema → agg), an optional manim intro explains the architecture,
-  and HyperFrames composes it all (framed window, eased zooms into what matters, redrawn
-  cursor with click ripples, cut-out waits with a pill, result toasts, act labels, end card)
-  and renders locally in 4K. Use when the user asks to "record a video/demo/walkthrough",
+  Create product videos from real software. Use for workflow demos, feature walkthroughs,
+  Chrome Web Store promos, launch trailers, vídeos promocionales and short branded videos.
+  Promo mode combines real UI, custom Skia animation, original sound and localized captions.
+  Record real apps and terminals with Playwright and asciinema. Compose Screen Studio
+  zooms, pointer motion and optional manim diagrams with HyperFrames in 4K. Use when the user asks to "record a video/demo/walkthrough",
   "make it like we normally do", "Screen Studio / zooming video", "HyperFrames video",
   "manim intro/diagram animation", or wants a video to share after a demo.
 ---
 
-# Demo video (Playwright + terminal + manim → HyperFrames)
+# Demo video
+
+## Choose the edit
+
+Follow an explicit mode request. Otherwise infer the goal from the audience and destination.
+
+- **Promo** for store listings, launches and teasers. Show why the product matters through one
+  short story. Read [promo direction and production](references/promo.md) and use the
+  [Pausa example](example/pausa/README.md) for a complete Skia workflow. Follow the promo
+  guidance for style, dependencies and rendering. Use the capture sections below as needed.
+- **Feature** for one change, a PR clip or a narrated feature walkthrough. Follow one task through
+  the before state, the action and the verified result. Aim for 15–45 seconds. Frame the affected
+  control and hold the changed value for at least two seconds. Use the real takes below.
+- **Demo** for an end-to-end walkthrough, technical presentation or general recording request.
+  Use the Screen Studio workflow below. Include terminal or architecture scenes when relevant.
+
+## Screen Studio workflow for demos and features
 
 Worked example: `example/openop-edge/` (the ETSI OpenOP portal: register an app, deploy it to an edge zone,
 check the pod with kubectl, remove it; a two-scene manim intro). Read its `rec.py` and `build.py` before writing
-a new project: they show every API below in use.
+a new Screen Studio project.
 
 ## Requirements
 
