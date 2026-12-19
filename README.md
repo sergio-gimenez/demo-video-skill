@@ -1,5 +1,7 @@
 # demo-video
 
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF6433?logo=kofi&logoColor=white)](https://ko-fi.com/sergiogimenez)
+
 An agent skill for Claude Code, Codex and OpenCode that records product demo videos of real
 software and renders them locally. Choose a mode or let the agent infer it from your request.
 
